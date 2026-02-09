@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Whack-a-Mole</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="container">
+
+        <header class="game-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <h1>ULTRA <span class="highlight">WHACK-A-MOLE</span></h1>
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <p class="tagline">Profesyonel Köstebek Avı Simülatörü</p>
+            </div>
+            
+            <div class="header-stats">
+                <div class="header-stat">
+                    <span class="stat-label">Çevrimiçi Oyuncu</span>
+                    <span class="stat-value" id="online-count">1,247</span>
+                </div>
+                <div class="header-stat">
+                    <span class="stat-label">Bugünkü Rekor</span>
+                    <span class="stat-value" id="daily-record">2,150</span>
+                </div>
+            </div>
+        </header>
+
+
+        <main class="game-main">
+
+            <div class="left-panel">
+                <div class="player-card">
+                    <div class="player-avatar">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <div class="player-info">
+                        <h3>OYUNCU 1</h3>
+                        <p class="player-level">Seviye <span id="player-level">15</span></p>
+                    </div>
+                    <div class="player-xp">
+                        <div class="xp-bar">
+                            <div class="xp-fill" id="xp-fill" style="width: 75%"></div>
+                        </div>
+                        <span class="xp-text">XP: <span id="xp-current">1,250</span>/<span id="xp-max">2,000</span></span>
+                    </div>
+                </div>
+
+                <div class="achievements-box">
+                    <h3><i class="fas fa-trophy"></i> BAŞARIMLAR</h3>
+                    <div class="achievements-list">
+                        <div class="achievement unlocked">
+                            <i class="fas fa-bullseye"></i>
+                            <span>İlk 10 Köstebek</span>
+                        </div>
+                        <div class="achievement unlocked">
+                            <i class="fas fa-bolt"></i>
+                            <span>Hız Ustası</span>
+                        </div>
+                        <div class="achievement locked">
+                            <i class="fas fa-crown"></i>
+                            <span>100 Köstebek</span>
+                        </div>
+                        <div class="achievement locked">
+                            <i class="fas fa-infinity"></i>
+                            <span>Elmas El</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leaderboard-box">
+                    <h3><i class="fas fa-chart-line"></i> LİDER TABLOSU</h3>
+                    <div class="leaderboard">
+                        <div class="leaderboard-item first">
+                            <span class="rank">1</span>
+                            <span class="name">PRO_GAMER</span>
+                            <span class="score">2,150</span>
+                        </div>
+                        <div class="leaderboard-item">
+                            <span class="rank">2</span>
+                            <span class="name">MOLE_HUNTER</span>
+                            <span class="score">1,980</span>
+                        </div>
+                        <div class="leaderboard-item">
+                            <span class="rank">3</span>
+                            <span class="name">WHACK_MASTER</span>
+                            <span class="score">1,750</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="center-panel">
+
+                <div class="game-stats">
+                    <div class="stat-card main-stat">
+                        <div class="stat-icon">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">SKOR</div>
+                            <div class="stat-value large" id="score">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">SÜRE</div>
+                            <div class="stat-value" id="timer">60</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">COMBO</div>
+                            <div class="stat-value" id="combo">x1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">REKOR</div>
+                            <div class="stat-value" id="high-score">0</div>
+                        </div>
+                    </div>
+                </div>
+
+ 
+                <div class="game-board-container">
+                    <div class="game-board" id="game-board">
+
+                    </div>
+                    
+                    <div class="combo-display" id="combo-display">
+                        <div class="combo-text">COMBO!</div>
+                        <div class="combo-count" id="combo-count">x1</div>
+                    </div>
+                </div>
+
+
+                <div class="game-controls">
+                    <div class="control-group">
+                        <button class="control-btn start-btn" id="start-btn">
+                            <i class="fas fa-play"></i>
+                            <span>OYUNU BAŞLAT</span>
+                        </button>
+                        <button class="control-btn pause-btn" id="pause-btn" disabled>
+                            <i class="fas fa-pause"></i>
+                            <span>DURAKLAT</span>
+                        </button>
+                    </div>
+                    
+                    <div class="control-group">
+                        <button class="control-btn reset-btn" id="reset-btn">
+                            <i class="fas fa-redo"></i>
+                            <span>YENİDEN</span>
+                        </button>
+                        <button class="control-btn settings-btn" id="settings-btn">
+                            <i class="fas fa-cog"></i>
+                            <span>AYARLAR</span>
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="difficulty-selector">
+                    <h3><i class="fas fa-sliders-h"></i> ZORLUK SEVİYESİ</h3>
+                    <div class="difficulty-options">
+                        <button class="difficulty-option active" data-level="easy">
+                            <i class="fas fa-baby"></i>
+                            <span>KOLAY</span>
+                            <small>Yavaş köstebekler</small>
+                        </button>
+                        <button class="difficulty-option" data-level="medium">
+                            <i class="fas fa-user"></i>
+                            <span>NORMAL</span>
+                            <small>Standart hız</small>
+                        </button>
+                        <button class="difficulty-option" data-level="hard">
+                            <i class="fas fa-user-ninja"></i>
+                            <span>ZOR</span>
+                            <small>Hızlı köstebekler</small>
+                        </button>
+                        <button class="difficulty-option" data-level="expert">
+                            <i class="fas fa-robot"></i>
+                            <span>UZMAN</span>
+                            <small>İmkansız mod</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="right-panel">
+
+                <div class="powerups-box">
+                    <h3><i class="fas fa-bolt"></i> GÜÇLENDİRMELER</h3>
+                    <div class="powerups-grid">
+                        <div class="powerup-card" data-type="double">
+                            <div class="powerup-icon">
+                                <i class="fas fa-forward"></i>
+                            </div>
+                            <div class="powerup-info">
+                                <h4>2X PUAN</h4>
+                                <p>30 saniye boyunca</p>
+                            </div>
+                            <div class="powerup-timer" id="powerup-double">0</div>
+                            <button class="powerup-activate">AKTİF ET</button>
+                        </div>
+                        
+                        <div class="powerup-card" data-type="slow">
+                            <div class="powerup-icon">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <div class="powerup-info">
+                                <h4>YAVAŞLAT</h4>
+                                <p>Köstebekleri yavaşlat</p>
+                            </div>
+                            <div class="powerup-timer" id="powerup-slow">0</div>
+                            <button class="powerup-activate">AKTİF ET</button>
+                        </div>
+                        
+                        <div class="powerup-card" data-type="freeze">
+                            <div class="powerup-icon">
+                                <i class="fas fa-snowflake"></i>
+                            </div>
+                            <div class="powerup-info">
+                                <h4>DONDUR</h4>
+                                <p>5 saniye dondur</p>
+                            </div>
+                            <div class="powerup-timer" id="powerup-freeze">0</div>
+                            <button class="powerup-activate">AKTİF ET</button>
+                        </div>
+                        
+                        <div class="powerup-card" data-type="bomb">
+                            <div class="powerup-icon">
+                                <i class="fas fa-bomb"></i>
+                            </div>
+                            <div class="powerup-info">
+                                <h4>PATLATIC</h4>
+                                <p>Tüm köstebekleri vur</p>
+                            </div>
+                            <div class="powerup-timer" id="powerup-bomb">0</div>
+                            <button class="powerup-activate">AKTİF ET</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="special-moles">
+                    <h3><i class="fas fa-star"></i> ÖZEL KÖSTEBEKLER</h3>
+                    <div class="mole-types">
+                        <div class="mole-type">
+                            <div class="mole-color normal"></div>
+                            <span>Normal (+1)</span>
+                        </div>
+                        <div class="mole-type">
+                            <div class="mole-color golden"></div>
+                            <span>Altın (+5)</span>
+                        </div>
+                        <div class="mole-type">
+                            <div class="mole-color speedy"></div>
+                            <span>Hızlı (+3)</span>
+                        </div>
+                        <div class="mole-type">
+                            <div class="mole-color boss"></div>
+                            <span>Patron (+10)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-box">
+                    <h3><i class="fas fa-sliders-h"></i> AYARLAR</h3>
+                    <div class="settings-content">
+                        <div class="setting-item">
+                            <label for="sound-toggle">
+                                <i class="fas fa-volume-up"></i>
+                                <span>Ses Efektleri</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="sound-toggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="music-toggle">
+                                <i class="fas fa-music"></i>
+                                <span>Arka Plan Müziği</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="music-toggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="vibration-toggle">
+                                <i class="fas fa-vibrate"></i>
+                                <span>Titreşim</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="vibration-toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="game-messages" id="game-messages"></div>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <h3>ULTRA WHACK-A-MOLE</h3>
+                    <p>© 2023 Tüm hakları saklıdır. En gelişmiş köstebek avı deneyimi.</p>
+                </div>
+                
+                <div class="footer-right">
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                    <button class="help-btn">
+                        <i class="fas fa-question-circle"></i>
+                        YARDIM
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <audio id="background-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="hit-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-retro-game-emergency-alarm-1000.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="powerup-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="combo-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-game-ball-tap-2073.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="main.js"></script>
+</body>
+</html>
